@@ -21,11 +21,13 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
 }) => {
   return (
     <article className="article-card glass-panel" onClick={() => onSelectArticle(article.id)}>
-      <div className="card-image-wrapper">
-        {/* Anti-Pattern: Missing width/height attributes on card thumbnail */}
+      <div className="card-image-wrapper" style={{ aspectRatio: '3/2', overflow: 'hidden' }}>
+        {/* Fix: Explicit width/height to reserve layout bounds and prevent CLS */}
         <img 
           src={article.thumbnailUrl} 
           alt={article.title} 
+          width={300}
+          height={200}
           className="card-thumbnail" 
         />
         <span className="card-category-badge">{article.category}</span>
@@ -36,10 +38,12 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
         <p className="card-excerpt">{article.excerpt}</p>
         
         <div className="card-author-line">
-          {/* Anti-Pattern: Missing width/height attributes on author avatar */}
+          {/* Fix: Explicit width/height to prevent layout shifting */}
           <img 
             src={article.author.avatarUrl} 
             alt={article.author.name} 
+            width={40}
+            height={40}
             className="card-author-avatar" 
           />
           <div className="card-author-details">

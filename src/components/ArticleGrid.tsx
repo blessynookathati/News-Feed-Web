@@ -1,5 +1,4 @@
 import React from 'react';
-import _ from 'lodash'; // Anti-Pattern: Importing the entire 71KB gzipped library
 import type { Article } from '../lib/mockData';
 
 import { ArticleCard } from './ArticleCard';
@@ -35,8 +34,10 @@ export const ArticleGrid: React.FC<ArticleGridProps> = ({
     return matchesCategory && matchesSearch;
   });
 
-  // Anti-Pattern: Using Lodash's orderBy for a simple sort operation
-  const sortedArticles = _.orderBy(filteredArticles, ['date'], ['desc']);
+  // Fix: Native JavaScript sorting avoids importing the heavy Lodash library
+  const sortedArticles = [...filteredArticles].sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
 
   return (
     <div className="article-grid">

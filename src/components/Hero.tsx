@@ -20,11 +20,14 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section className="hero-section" onClick={() => onSelectArticle(article.id)}>
       <div className="hero-image-wrapper">
-        {/* Anti-Pattern: Lazy loading above-the-fold content & omitting width/height */}
+        {/* Fix: Optimized WebP format, explicit dimensions, high fetch priority, and async decoding */}
         <img
-          src="/hero.png"
+          src="/hero.webp"
           alt="An inspiring hero image for our news feed"
-          loading="lazy"
+          width={1200}
+          height={630}
+          fetchPriority="high"
+          decoding="async"
           className="hero-image"
           style={{ width: '100%', height: 'auto' }}
         />
@@ -44,6 +47,8 @@ export const Hero: React.FC<HeroProps> = ({
             <img 
               src={article.author.avatarUrl} 
               alt={article.author.name} 
+              width={40}
+              height={40}
               className="author-avatar"
             />
             <div>

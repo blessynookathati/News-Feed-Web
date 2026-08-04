@@ -58,6 +58,8 @@ export const DetailModal: React.FC<DetailModalProps> = ({
           <img 
             src={article.author.avatarUrl} 
             alt={article.author.name} 
+            width={48}
+            height={48}
             className="modal-author-avatar" 
           />
           <div className="modal-author-info">
@@ -77,6 +79,8 @@ export const DetailModal: React.FC<DetailModalProps> = ({
           <img 
             src={article.thumbnailUrl} 
             alt={article.title} 
+            width={600}
+            height={400}
             className="modal-hero-image"
           />
           

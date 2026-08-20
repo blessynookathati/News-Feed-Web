@@ -40,8 +40,8 @@ function App() {
       console.log('Analytics initialized.');
     };
 
-    if ('scheduler' in window && 'postTask' in window.scheduler) {
-      (window.scheduler as any).postTask(initAnalytics, { priority: 'background' });
+    if ('scheduler' in window && 'postTask' in (window as any).scheduler) {
+      (window as any).scheduler.postTask(initAnalytics, { priority: 'background' });
     } else {
       setTimeout(initAnalytics, 0);
     }

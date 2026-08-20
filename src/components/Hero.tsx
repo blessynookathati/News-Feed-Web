@@ -59,7 +59,7 @@ export const Hero: React.FC<HeroProps> = ({
           <button 
             className={`bookmark-btn ${isBookmarked ? 'active' : ''}`}
             onClick={() => onToggleBookmark(article.id)}
-            aria-label="Bookmark featured story"
+            aria-label={isBookmarked ? 'Saved' : 'Save Story'}
           >
             {isBookmarked ? '🔖 Saved' : '🔖 Save Story'}
           </button>

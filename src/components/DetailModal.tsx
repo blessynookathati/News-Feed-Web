@@ -69,7 +69,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
           <button 
             className={`bookmark-btn-modal ${isBookmarked ? 'active' : ''}`}
             onClick={() => onToggleBookmark(article.id)}
-            aria-label="Bookmark article"
+            aria-label={isBookmarked ? 'Saved' : 'Save'}
           >
             {isBookmarked ? '🔖 Saved' : '🔖 Save'}
           </button>

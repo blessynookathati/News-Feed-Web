@@ -46,7 +46,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button 
             className={`bookmark-trigger-btn ${showBookmarksPanel ? 'active' : ''}`}
             onClick={() => setShowBookmarksPanel(!showBookmarksPanel)}
-            aria-label="View bookmarked articles"
+            aria-label="Bookmarks"
           >
             🔖 Bookmarks <span className="badge">{bookmarksCount}</span>
           </button>

@@ -119,7 +119,7 @@ function App() {
   return (
     <div className="app-container">
       {/* Visual Indicator of Optimized Performance Mode */}
-      <div className="perf-mode-indicator" style={{ backgroundColor: 'var(--success-color)', boxShadow: '0 10px 25px rgba(16, 185, 129, 0.3)' }}>
+      <div className="perf-mode-indicator optimized">
         🚀 V2 OPTIMIZED MODE ACTIVE
       </div>
 
@@ -148,8 +148,8 @@ function App() {
 
       <div className="feed-layout">
         <main className="feed-main-content">
-          {/* Fix: Reserve space for late-loading banner to prevent layout shifts (CLS) */}
-          <div style={{ minHeight: showBanner ? '90px' : '0px', transition: 'min-height 0.3s ease', marginBottom: showBanner ? '40px' : '0px' }}>
+          {/* Fix: Reserve layout space to prevent CLS when the ad banner dynamically loads */}
+          <div className="ad-banner-container">
             {showBanner && <AdBanner />}
           </div>
 
